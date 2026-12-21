@@ -1,6 +1,28 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <!-- Google tag (gtag.js) with Consent Mode -->
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('consent', 'default', {
+            analytics_storage: 'denied',
+            ad_storage: 'denied',
+            ad_user_data: 'denied',
+            ad_personalization: 'denied',
+            wait_for_update: 500
+        });
+        var cookieChoice;
+        try { cookieChoice = localStorage.getItem('cookie-consent'); } catch {}
+        if (cookieChoice === 'accepted' || cookieChoice === 'rejected') {
+            gtag('consent', 'update', {analytics_storage: cookieChoice === 'accepted' ? 'granted' : 'denied'});
+        }
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-BQZD9455RF"></script>
+    <script>
+        gtag('js', new Date());
+        gtag('config', 'G-BQZD9455RF');
+    </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Map Image Optimization Comparison</title>
@@ -103,6 +125,7 @@
     </style>
     <link rel="icon" type="image/png" href="images/iconlogo.png">
     <link rel="shortcut icon" type="image/png" href="images/iconlogo.png">
+    <link rel="stylesheet" href="css/cookies.css">
 </head>
 <body>
 
@@ -202,5 +225,12 @@ function closeLb() {
 document.addEventListener('keydown', e => { if(e.key==='Escape') closeLb(); });
 </script>
 
+    <footer>
+        <div class="privacy-links">
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="#cookie-banner" id="cookie-settings">Cookie Settings</a>
+            </div>
+    </footer>
+    <script src="script.js?v=20261221-consent"></script>
 </body>
 </html>

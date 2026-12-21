@@ -1,6 +1,28 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <!-- Google tag (gtag.js) with Consent Mode -->
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('consent', 'default', {
+            analytics_storage: 'denied',
+            ad_storage: 'denied',
+            ad_user_data: 'denied',
+            ad_personalization: 'denied',
+            wait_for_update: 500
+        });
+        var cookieChoice;
+        try { cookieChoice = localStorage.getItem('cookie-consent'); } catch {}
+        if (cookieChoice === 'accepted' || cookieChoice === 'rejected') {
+            gtag('consent', 'update', {analytics_storage: cookieChoice === 'accepted' ? 'granted' : 'denied'});
+        }
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-BQZD9455RF"></script>
+    <script>
+        gtag('js', new Date());
+        gtag('config', 'G-BQZD9455RF');
+    </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sustainability | MEEM Energy Equipment</title>
@@ -11,6 +33,7 @@
     <link rel="icon" type="image/png" href="images/iconlogo.png">
     <link rel="shortcut icon" type="image/png" href="images/iconlogo.png">
     <link rel="stylesheet" href="css/product-hero-backgrounds.css?v=20261022-balanced">
+    <link rel="stylesheet" href="css/cookies.css">
 </head>
 <body>
 
@@ -213,10 +236,14 @@
                     </ul>
                 </div>
             </div>
+            <div class="privacy-links">
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="#cookie-banner" id="cookie-settings">Cookie Settings</a>
+            </div>
             <div class="footer-bottom"><p>&copy; 2026 Modern Energy Equipment Manufacturing Co., Ltd. (MEEM). All Rights Reserved.</p></div>
         </div>
     </footer>
     <button class="back-to-top" id="backToTop" aria-label="Back to Top"><i class="fas fa-chevron-up"></i></button>
-    <script src="script.js?v=20261102-group-header"></script>
+    <script src="script.js?v=20261221-consent"></script>
 </body>
 </html>
