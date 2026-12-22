@@ -8,6 +8,8 @@ document.addEventListener('DOMContentLoaded', function () {
     // ==================== Header Scroll Effect ====================
     const header = document.getElementById('mainHeader');
 
+    if (!header) return; // Standalone map previews have no site navigation.
+
     function handleScroll() {
         if (window.scrollY > 80) {
             header.classList.add('scrolled');
@@ -242,4 +244,56 @@ document.addEventListener('DOMContentLoaded', function () {
         return re.test(email);
     }
 
+});
+
+
+document.addEventListener('DOMContentLoaded', function () {
+    const settings = document.getElementById('cookie-settings');
+    if (!settings) return;
+
+    const banner = document.createElement('aside');
+    banner.id = 'cookie-banner';
+    banner.setAttribute('aria-labelledby', 'cookie-title');
+    banner.innerHTML = `
+        <div>
+            <h2 id="cookie-title">Cookie Preferences</h2>
+            With your consent, we use analytics cookies to measure traffic and improve website performance.
+            <br>Learn more in our <a href="privacy.html">Privacy Policy</a>.
+        </div>
+        <div class="cookie-actions">
+            <button type="button" value="accepted">Accept</button>
+            <button type="button" value="rejected">Reject</button>
+        </div>`;
+    banner.hidden = cookieChoice === 'accepted' || cookieChoice === 'rejected';
+    document.body.append(banner);
+
+    // Reserve scroll space so the banner never prevents access to the footer.
+    const spacer = document.createElement('div');
+    banner.before(spacer);
+    new ResizeObserver(() => {
+        spacer.style.height = banner.offsetHeight + 'px';
+        document.documentElement.style.scrollPaddingBottom = spacer.style.height;
+    }).observe(banner);
+
+    let reopened = false;
+    settings.addEventListener('click', event => {
+        event.preventDefault();
+        try { localStorage.removeItem('cookie-consent'); } catch {}
+        gtag('consent', 'update', {analytics_storage: 'denied'});
+        reopened = true;
+        banner.hidden = false;
+        banner.querySelector('button').focus();
+    });
+
+    banner.querySelectorAll('button').forEach(button => {
+        button.addEventListener('click', () => {
+            const choice = button.value;
+            gtag('consent', 'update', {
+                analytics_storage: choice === 'accepted' ? 'granted' : 'denied'
+            });
+            try { localStorage.setItem('cookie-consent', choice); } catch {}
+            banner.hidden = true;
+            if (reopened) settings.focus();
+        });
+    });
 });
